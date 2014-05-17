@@ -8,7 +8,7 @@ Here is an informal description of the grammar:
 * Jump to assigning finger hints to notes in a different track with `tN:` where N is an integer.  So `t14:123` would add 3 labels to track 14.  (Tracks are zero-based.)
 * Use `mN:` to jump to a different measure in the current track.  Measures are ones-based.  `t2: 123-4 m7: 789` will add seven labels to track 2.  Four of those would be in the first (and second, if it spills over) measure.  The remaining three labels would be added to notes in the 7th measure.
 
-The default track and measure (when left unspecified) are 0 and 1 respectively.
+The default track and measure (when left unspecified) are 0 and 1 respectively.  Measure is reset to 1 after a track instruction.  
 
 Everything for the same song goes in one string.  This is perfectly valid: `t1:1248t2:325m9:974`, but whitespace is encouraged.  This expresses the same hints while being easier to read:
 ```

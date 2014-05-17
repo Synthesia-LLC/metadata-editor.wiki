@@ -12,3 +12,32 @@ In a .synthesia metadata file, the `HandParts` field for a `Song` element contai
 If specified individually, the config hashes for the left, right, and both hands are provided in that order.
 
 If only the "both hands" hash is known, that can be provided alone.
+
+
+## Track Hands
+
+Starting in Synthesia 10, a more robust system will supplant the `HandParts` metadata field.  It will be possible to trivially upgrade `HandParts` to `TrackHands` simply by loading the song in a Synthesia 10 or later.  The upgrade is automatic.  After closing Synthesia, the new `TrackHands` will be written to Synthesia's data folder, ready for metadata import.
+
+Not only can `TrackHands` express much more than the older format, but other benefits include the typical case being more compact, no longer relying on a proprietary "ConfigHash", the result is human readable, and automatic tools can easily generate the markup.
+
+Here is an informal description of the grammar:
+* Whitespace is ignored and can be used anywhere.
+* Use `L`, `R`, `B`, or `X` to denote the "next" note belongs to the left hand, right hand, is a background note, or should be discarded, respectively.  Here "next" refers specifically to the physical ordering of note events in each track of the original music file.  Specifying `LLLRXBB` would indicate three notes that belong to the left hand, one to the right, one that should be ignored, and two background notes.  In practice, that level of intricacy usually only occurs with format-0 MIDI files.
+* Any `L`, `R`, `B`, or `X` instruction can be followed by `A` or an integer.  Following with `A` will assign that hand to all notes in the track (without altering the note pointer).  This includes notes prior to the "current" note!  Following with an integer will assign the next N notes to that hand.  So `L45 R3` would assign the first 45 notes to the left hand, and the next 3 to the right hand.
+* Jump to assigning hands to notes in a different track with `tN:` where N is an integer.  So `t14:LA` would set all of track 14 to the left hand.  (Tracks are zero-based.)
+* Hand instructions override any previous instructions.  So `t1:RALA` would set track 1 to "All notes belong to the right hand" followed by "All notes belong to the left hand".  The end result is that all notes belong to the left hand.
+* Use `mN:` to jump to a different measure in the current track.  Measures are ones-based.  `t2: RA m7: L4` will assign all of track 2 to the right hand, except for the first four consecutive notes following measure 7 (assigned to the left hand instead).
+
+The default track and measure (when left unspecified) are 0 and 1 respectively.  Measure is reset to 1 after a track instruction.  All notes default to `B` or "Background" notes.
+
+Everything for the same song goes in one string.  This is perfectly valid: `t1:LAt2:RAm9:L4`, but whitespace is encouraged.  This expresses the same hints while being easier to read:
+```
+t1:LA
+t2:RA m9:L4
+```
+
+## Example
+Here are track hands for _Sevivon, Sov, Sov, Sov_, from [G Major Music Theory](http://www.gmajormusictheory.org/Freebies/freebies.html).
+```
+t1:RA t2:LA
+```

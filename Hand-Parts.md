@@ -1,22 +1,10 @@
-In the advanced view of the track settings screen in Synthesia, you can mark a track as being associated with the left, right, or both hands.  This marks the "config hash" for that individual track in the data files of Synthesia with that association.  This is useful because it can allow the simple view to be used.
+In Synthesia's settings for a particular song, you can [mark each part](http://www.synthesiagame.com/support/guide/songSetup) as being associated with the left hand, right hand, background notes, or some combination of each using the [hand splitting tool](http://www.synthesiagame.com/support/guide/assignHands).  These steps give Synthesia fine-grained information about how every note in a song should be treated: played by the user, by Synthesia in the background, or not at all depending on which hand and mode the user selects.
 
-The metadata editor then extracts those "config hashes" and stores them in a .synthesia file so they can be shared with others.  This allows a song with more than two tracks to use the simple view automatically.
-
-## Config Hash
-Synthesia hashes all the notes (pitch, start, end) for a given hand and uses it as a thumbprint to identify that part.  It is more durable than remembering a MIDI filename and less brittle than using a whole-file MIDI hash.
-
-The hashing method is proprietary, though it attempts to even be durable across changes such as MIDI PPQN or shifting where the notes are inside the timeline.  So long as it's the exact same sequence of notes it doesn't matter when it starts, which track it was on, whether it's composed of more than one track, or whether background tracks have subsequently been added or removed.  The config hash should still match.
-
-In a .synthesia metadata file, the `HandParts` field for a `Song` element contains either one or three (semi-colon delimited) config hashes depending on whether hands are specified individually or simply as "both hands".
-
-If specified individually, the config hashes for the left, right, and both hands are provided in that order.
-
-If only the "both hands" hash is known, that can be provided alone.
-
+The metadata editor can extract this `Parts` information and store it in a .synthesia file so it can be shared with others.  This allows third-party songs with more than two tracks to appear with the Melody/Rhythm/Recital buttons available immediately instead of requiring intervention from the user.
 
 ## Parts
 
-Starting in Synthesia 10, a more robust system will supplant the `HandParts` metadata field.  It will be possible to trivially upgrade `HandParts` to `Parts` simply by loading the song in a Synthesia 10 or later.  The upgrade is automatic.  After closing Synthesia, the new `Parts` will be written to Synthesia's data folder, ready for metadata import.
+Since Synthesia 10, a more robust system has supplanted the legacy `HandParts` metadata field.  (See below for historical `HandParts` information.)  `HandParts` can be trivially upgraded to `Parts` by loading the song in Synthesia 10 or later.  The upgrade is automatic.  After closing Synthesia, the new `Parts` will be written to Synthesia's data folder, ready for metadata import.
 
 Not only can `Parts` express much more than the older format, but other benefits include the typical case being more compact (by using an [RLE](http://en.wikipedia.org/wiki/Run-length_encoding) scheme), no longer relying on a proprietary "ConfigHash", the result is human readable, and automatic tools can easily generate the markup.
 
@@ -42,3 +30,17 @@ Here is the `Parts` field for _Sevivon, Sov, Sov, Sov_, from [G Major Music Theo
 ```
 t1:RA t2:LA
 ```
+
+
+## Config Hash (**LEGACY!**)
+**Since Synthesia 10, the `HandParts` field in .synthesia files is only used once at song load to migrate to the new `Parts` field.  This section remains intact for posterity and as a historical curiosity.**
+
+Synthesia hashes all the notes (pitch, start, end) for a given hand and uses it as a thumbprint to identify that part.  It is more durable than remembering a MIDI filename and less brittle than using a whole-file MIDI hash.
+
+The hashing method is proprietary, though it attempts to even be durable across changes such as MIDI PPQN or shifting where the notes are inside the timeline.  So long as it's the exact same sequence of notes it doesn't matter when it starts, which track it was on, whether it's composed of more than one track, or whether background tracks have subsequently been added or removed.  The config hash should still match.
+
+In a .synthesia metadata file, the `HandParts` field for a `Song` element contains either one or three (semi-colon delimited) config hashes depending on whether hands are specified individually or simply as "both hands".
+
+If specified individually, the config hashes for the left, right, and both hands are provided in that order.
+
+If only the "both hands" hash is known, that can be provided alone.

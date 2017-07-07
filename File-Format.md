@@ -19,8 +19,9 @@ Every `Song` must contain a single `UniqueId` attribute set to the base-64 encod
 - Copyright : string
 - License : string
 - MadeFamousBy : string
-- [FingerHints](Finger Hints) : string
-- [HandParts](Hand Parts) : string
+- [[FingerHints|Finger Hints]] : string
+- [[Parts|Hand Parts]] : string
+- [[HandParts|Hand Parts]] : string
 - Tags : semi-colon separated list of free-form string descriptor tags.
 - Bookmarks : semi-colon separated list of an integer (1 or greater) measure number optionally followed by a comma and free-form string description.
 

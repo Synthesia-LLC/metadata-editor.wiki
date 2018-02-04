@@ -1,7 +1,7 @@
 Synthesia uses a simple markup system to store finger hints alongside a music file.
 
 Here is an informal description of the grammar:
-* Whitespace is ignored and can be used anywhere.
+* Whitespace and other characters not used below are ignored and can be used anywhere.
 * The numbers 1-5 used anywhere outside the context of a track or measure command means the "next" note is left-hand, finger 1-5.  Here "next" refers specifically to the physical ordering of note events in each track of the original music file.
 * Similarly, 6-9 and 0 means right-hand, finger 1-5 respectively. (So 6 is finger R1, 9 is finger R4, and 0 is finger R5.)
 * Use `-` to skip a note.  `132-43` would apply 5 labels to 6 notes where the 4th note had no label.
